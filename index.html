@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="pageTitle">JORDAN MESSINGA — Character Designer & Visual Development Artist</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: "#FCFBF7",
+            ink: "#24211F",
+            accent: "#D98A57",
+            accentLight: "#F3DFC9",
+            line: "#E8E1D8"
+          },
+          fontFamily: {
+            display: ["Arial", "Helvetica", "sans-serif"],
+            body: ["Arial", "Helvetica", "sans-serif"]
+          },
+          letterSpacing: {
+            widest2: ".22em"
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { background: #FCFBF7; color: #24211F; }
+    .project-image {
+      background:
+        linear-gradient(135deg, rgba(217,138,87,.10), rgba(36,33,31,.04)),
+        #eeeae3;
+    }
+    .project-image img {
+      transition: transform .5s ease;
+    }
+    .project-card:hover .project-image img {
+      transform: scale(1.025);
+    }
+    .project-card { cursor: pointer; }
+    .project-modal { display: none; }
+    .project-modal.is-open { display: flex; }
+    body.modal-open { overflow: hidden; }
+  </style>
+</head>
+
+<body class="font-body">
+
+  <!-- =========================
+       NAVIGATION
+  ========================== -->
+  <header class="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 lg:px-10">
+
+      <a href="#" class="group">
+        <div class="text-xl font-black tracking-[.16em] text-accent uppercase">
+          JORDAN MESSINGA
+        </div>
+        <div class="mt-1 text-[10px] font-medium tracking-[.28em] text-neutral-500 uppercase">
+          <span data-i18n="navSubtitle">Character <span data-i18n="design">Design</span> · Splash Art</span>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-[11px] font-semibold tracking-[.18em] text-neutral-500 uppercase md:flex">
+        <a href="#portfolio" class="transition hover:text-accent"><span data-i18n="navPortfolio">Portfolio</span></a>
+        <a href="#projects" class="transition hover:text-accent"><span data-i18n="navProjects">Projects</span></a>
+        <a href="#about" class="transition hover:text-accent"><span data-i18n="navAbout">About</span></a>
+        <a href="#contact" class="transition hover:text-accent"><span data-i18n="navContact">Contact</span></a>
+        <button id="languageToggle"
+          type="button"
+          aria-label="Changer de langue"
+          class="rounded-full border border-accent px-5 py-2.5 text-accent transition hover:bg-accent hover:text-white">
+          EN
+        </button>
+      </nav>
+
+      <a href="#contact"
+         class="rounded-full border border-accent px-4 py-2 text-[10px] font-bold tracking-[.15em] text-accent uppercase md:hidden">
+        <span data-i18n="navContact">Contact</span>
+      </a>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =========================
+         HERO / FEATURED WORK
+    ========================== -->
+    <section id="portfolio" class="mx-auto max-w-7xl px-6 pt-14 lg:px-10 lg:pt-20">
+
+      <div class="mb-8 flex items-end justify-between">
+        <div>
+          <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-accent uppercase">
+            <span data-i18n="selectedWork">Selected Work</span>
+          </p>
+          <h1 class="max-w-2xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+            <span data-i18n="heroTitle">Character design, splash art & visual storytelling.</span>
+          </h1>
+        </div>
+
+        <p class="hidden max-w-xs text-right text-xs leading-5 text-neutral-500 md:block">
+          <span data-i18n="curatedWork">A curated selection of characters, worlds and visual development work.</span>
+        </p>
+      </div>
+
+      <!-- Main featured project -->
+      <button type="button" data-project="featured" class="project-card group block w-full overflow-hidden border border-line bg-white text-left">
+
+        <div class="project-image aspect-[16/8] overflow-hidden">
+          <!-- Replace this with your strongest artwork -->
+          <img
+            src="Nyrian final 2.png"
+            alt="Nyrian"
+            class="h-full w-full object-cover"
+          />
+        </div>
+
+        <div class="flex flex-col gap-3 border-t border-line px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <div>
+            <h2 class="text-lg font-bold">Nyrian</h2>
+            <p class="mt-1 text-xs text-neutral-500">
+             Splash Art · Visual Development
+            </p>
+          </div>
+
+          <span class="text-[10px] font-bold tracking-[.2em] text-accent uppercase">
+            <span data-i18n="viewProject">View Project →</span>
+          </span>
+        </div>
+      </button>
+    </section>
+
+
+    <!-- =========================
+         INTRO
+    ========================== -->
+    <section class="mx-auto max-w-4xl px-6 py-24 text-center lg:py-32">
+      <p class="mb-5 text-[10px] font-bold tracking-[.28em] text-accent uppercase">
+        <span data-i18n="hello">Hello, I'm JORDAN MESSINGA</span>
+      </p>
+
+      <h2 class="text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        <span data-i18n="heroStatement">I design characters that tell a story.</span>
+      </h2>
+
+      <p class="mx-auto mt-7 max-w-2xl text-sm leading-7 text-neutral-500">
+        <span data-i18n="heroBio">I love creating dynamic characters inspired by the world of League of Legends, with a strong focus on expressive poses, silhouettes, and visual storytelling. I enjoy bringing energy and personality into my designs while exploring the balance between character, movement, and composition. I’m particularly interested in character design, splash art, and visual development for games and fantasy worlds.</span>
+      </p>
+    </section>
+
+
+    <!-- =========================
+         PROJECT GRID
+    ========================== -->
+    <section id="projects" class="border-y border-line bg-white">
+      <div class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+
+        <div class="mb-12 flex items-end justify-between">
+          <div>
+            <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-accent uppercase">
+              <span data-i18n="portfolioLabel">Portfolio</span>
+            </p>
+            <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+              <span data-i18n="selectedProjects">Selected Projects</span>
+            </h2>
+          </div>
+
+          <span class="hidden text-xs text-neutral-400 sm:block">
+            <span data-i18n="projectCount">[04] Projects</span>
+          </span>
+        </div>
+
+
+        <div class="grid gap-x-7 gap-y-14 md:grid-cols-2">
+
+          <!-- PROJECT 01 -->
+          <article id="project-01" class="project-card group">
+            <button type="button" data-project="project01" class="block w-full text-left">
+              <div class="project-image aspect-[4/3] overflow-hidden">
+                <img
+                  src="Ekale bg.jpg"
+                  alt="Ekale"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex items-start justify-between gap-5">
+                <div>
+                  <p class="text-[10px] font-bold tracking-[.2em] text-accent uppercase">
+                    SPLASH ART
+                  </p>
+                  <h3 class="mt-2 text-xl font-bold">EKALE</h3>
+                  <p class="mt-2 max-w-md text-xs leading-5 text-neutral-500">
+                    <span data-i18n="project01CardDesc">Original character inspired by Cameroonian culture.</span>
+                  </p>
+                </div>
+                <span class="text-lg text-accent">↗</span>
+              </div>
+            </button>
+          </article>
+
+
+          <!-- PROJECT 02 -->
+          <article class="project-card group">
+            <button type="button" data-project="project02" class="block w-full text-left">
+              <div class="project-image aspect-[4/3] overflow-hidden">
+                <img
+                  src="Purple2.jpeg"
+                  alt="Purple character design"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex items-start justify-between gap-5">
+                <div>
+                  <p class="text-[10px] font-bold tracking-[.2em] text-accent uppercase">
+                    CHARACTER DESIGN
+                  </p>
+                  <h3 class="mt-2 text-xl font-bold">Purple</h3>
+                  <p class="mt-2 max-w-md text-xs leading-5 text-neutral-500">
+                    <span data-i18n="project02CardDesc">Purple : A Dialogue with Absence</span>
+                  </p>
+                </div>
+                <span class="text-lg text-accent">↗</span>
+              </div>
+            </button>
+          </article>
+
+
+          <!-- PROJECT 03 -->
+          <article class="project-card group">
+            <button type="button" data-project="project03" class="block w-full text-left">
+              <div class="project-image aspect-[4/3] overflow-hidden">
+                <img
+                  src="Drivingggg.png"
+                  alt="Drivinggggg"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex items-start justify-between gap-5">
+                <div>
+                  <p class="text-[10px] font-bold tracking-[.2em] text-accent uppercase">
+                    STYLE STUDY
+                  </p>
+                  <h3 class="mt-2 text-xl font-bold">Drivinggggg</h3>
+                  <p class="mt-2 max-w-md text-xs leading-5 text-neutral-500">
+                    <span data-i18n="project03CardDesc">Visual style study of SamDoesArt.</span>
+                  </p>
+                </div>
+                <span class="text-lg text-accent">↗</span>
+              </div>
+            </button>
+          </article>
+
+
+          <!-- PROJECT 04 -->
+          <article class="project-card group">
+            <button type="button" data-project="project04" class="block w-full text-left">
+              <div class="project-image aspect-[4/3] overflow-hidden">
+                <img
+                  src="Karina 2.jpg"
+                  alt="Karina"
+                  class="h-full w-full object-cover"
+                />
+              </div>
+
+              <div class="mt-5 flex items-start justify-between gap-5">
+                <div>
+                  <p class="text-[10px] font-bold tracking-[.2em] text-accent uppercase">
+                    <span data-i18n="project04Category">Splash Art / Visual Development</span>
+                  </p>
+                  <h3 class="mt-2 text-xl font-bold">Karina</h3>
+                  <p class="mt-2 max-w-md text-xs leading-5 text-neutral-500">
+                    <span data-i18n="project04CardDesc">Establishing values before applying color.</span>
+                  </p>
+                </div>
+                <span class="text-lg text-accent">↗</span>
+              </div>
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================
+         PROCESS
+    ========================== -->
+    <section class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+
+      <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+
+        <div>
+          <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-accent uppercase">
+            <span data-i18n="processLabel">Process</span>
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            <span data-i18n="processTitle">From idea<br />to final image.</span>
+          </h2>
+          <p class="mt-5 max-w-sm text-sm leading-6 text-neutral-500">
+            <span data-i18n="processIntro">Mon processus de splash art repose sur une approche directe et structurée. Je commence par concevoir le personnage et composer la scène via des vignettes dynamiques. Une fois le croquis validé, je pose directement mes couleurs de base (flat colors), puis j'ajuste l'équilibre des valeurs globales avant de passer à l'ombrage et à l'éclairage. Enfin, je finalise le tout par une phase de rendu poussé sous Clip Studio Paint pour affiner les textures, les effets lumineux et le niveau de finition.</span>
+          </p>
+        </div>
+
+        <div class="divide-y divide-line border-y border-line">
+
+          <div class="grid gap-4 py-6 sm:grid-cols-[80px_1fr]">
+            <span class="text-xs font-bold text-accent">01</span>
+            <div>
+              <h3 class="font-bold"><span data-i18n="concept">CONCEPT</span></h3>
+              <p class="mt-2 text-xs leading-5 text-neutral-500"><span data-i18n="conceptDesc">Définition de l'idée principale, du rôle du personnage et de l'histoire racontée par l'image pour poser les bases de la composition.</span></p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 py-6 sm:grid-cols-[80px_1fr]">
+            <span class="text-xs font-bold text-accent">02</span>
+            <div>
+              <h3 class="font-bold"><span data-i18n="exploration">EXPLORATION</span></h3>
+              <p class="mt-2 text-xs leading-5 text-neutral-500"><span data-i18n="explorationDesc">Recherche visuelle et création de vignettes dynamiques pour tester différentes poses, cadrages et angles de vue.</span></p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 py-6 sm:grid-cols-[80px_1fr]">
+            <span class="text-xs font-bold text-accent">03</span>
+            <div>
+              <h3 class="font-bold"><span data-i18n="designStep">DESIGN</span></h3>
+              <p class="mt-2 text-xs leading-5 text-neutral-500"><span data-i18n="designDesc">Mise au propre du croquis, pose des couleurs de base et ajustement précis des valeurs globales pour verrouiller la lisibilité.</span></p>
+            </div>
+          </div>
+
+          <div class="grid gap-4 py-6 sm:grid-cols-[80px_1fr]">
+            <span class="text-xs font-bold text-accent">04</span>
+            <div>
+              <h3 class="font-bold"><span data-i18n="finalArt">FINAL ART</span></h3>
+              <p class="mt-2 text-xs leading-5 text-neutral-500"><span data-i18n="finalArtDesc">Travail poussé de l'ombrage, de l'éclairage et du rendu détaillé pour finaliser les textures et les effets visuels.</span></p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================== -->
+    <section id="about" class="border-y border-line bg-[#F4EFE7]">
+      <div class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-[360px_1fr] lg:items-center lg:px-10 lg:py-24">
+
+        <!-- Portrait -->
+        <div class="mx-auto w-full max-w-[360px]">
+          <div class="aspect-square overflow-hidden rounded-full bg-[#ddd6cc]">
+            <img
+              src="Jordan Messinga.jpeg"
+              alt="Jordan Messinga"
+              class="h-full w-full object-cover"
+            />
+          </div>
+        </div>
+
+        <!-- Bio -->
+        <div class="max-w-2xl">
+          <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-accent uppercase">
+            <span data-i18n="aboutLabel">About Me</span>
+          </p>
+
+          <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
+            JORDAN MESSINGA
+          </h2>
+
+          <p class="mt-5 text-base leading-7 text-neutral-600">
+            <span data-i18n="aboutBio">Je suis un artiste numérique et créateur visuel passionné par le character design, le splash art et la narration visuelle. Mon parcours combine une formation technique en ingénierie logicielle et une pratique approfondie de l'illustration sur Clip Studio Paint, ce qui m'apporte une double culture de rigueur, de structure et de créativité.<br /><br />Ma spécialité réside dans la conception de personnages stylisés et d'illustrations d'impact. Mes influences visuelles sont principalement les visuels de League of Legends, les films d'animation et les bandes dessinées. Je m'efforce de créer des personnages qui racontent une histoire, avec des poses dynamiques, des silhouettes reconnaissables et une forte expressivité.<br /><br />Je cherche à rejoindre une équipe créative et ambitieuse : studio d'animation ou maison d'édition, équipe de développement de jeux vidéo ou collectif indépendant, où la collaboration, l'apprentissage continu et l'exigence artistique permettent d'élever des univers visuels forts et mémorables.</span>
+          </p>
+
+
+
+          <div class="mt-8 flex flex-wrap gap-3">
+            <span class="rounded-full border border-[#d8cec1] px-4 py-2 text-[10px] font-bold tracking-[.12em] uppercase">
+              Character <span data-i18n="design">Design</span>
+            </span>
+            <span class="rounded-full border border-[#d8cec1] px-4 py-2 text-[10px] font-bold tracking-[.12em] uppercase">
+              Splash Art
+            </span>
+            <span class="rounded-full border border-[#d8cec1] px-4 py-2 text-[10px] font-bold tracking-[.12em] uppercase">
+              Visual Development
+            </span>
+            <span class="rounded-full border border-[#d8cec1] px-4 py-2 text-[10px] font-bold tracking-[.12em] uppercase">
+              Illustration
+            </span>
+          </div>
+
+          <a href="https://wa.me/699245936"
+             class="mt-8 inline-flex rounded-full border border-accent px-6 py-3 text-[10px] font-bold tracking-[.18em] text-accent uppercase transition hover:bg-accent hover:text-white">
+            Whatsapp
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================
+         SKILLS / SOFTWARE
+    ========================== -->
+    <section class="mx-auto max-w-7xl px-6 py-20 lg:px-10 lg:py-24">
+
+
+   
+
+        <div class="text-center">
+          <p class="mb-2 text-[10px] font-bold tracking-[.25em] text-accent uppercase">
+            <span data-i18n="toolsLabel">Tools</span>
+          </p>
+          <h2 class="text-3xl font-bold tracking-tight"><span data-i18n="software">Software</span></h2>
+
+          <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div class="border border-line p-5 text-center text-xs font-bold">Clip Studio Paint</div>
+            <div class="border border-line p-5 text-center text-xs font-bold">Photoshop</div>
+            <div class="border border-line p-5 text-center text-xs font-bold">Procreate</div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- =========================
+         CONTACT / HIRING
+    ========================== -->
+    <section id="contact" class="bg-ink text-white">
+      <div class="mx-auto max-w-5xl px-6 py-24 text-center lg:py-32">
+
+        <p class="mb-4 text-[10px] font-bold tracking-[.28em] text-accent uppercase">
+          <span data-i18n="available">Available for opportunities</span>
+        </p>
+
+        <h2 class="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          <span data-i18n="letsMake">Let's make something<br />
+          <span class="text-accent">worth remembering.</span></span>
+        </h2>
+
+        <p class="mx-auto mt-7 max-w-xl text-sm leading-6 text-neutral-400">
+          <span data-i18n="contactIntro">Contactez-moi pour discuter de votre prochain projet.</span>
+        </p>
+
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a href="mailto:jmessnga@gmail.com"
+             class="rounded-full bg-accent px-7 py-3.5 text-[10px] font-bold tracking-[.18em] text-white uppercase transition hover:opacity-90">
+            jmessnga@gmail.com
+          </a>
+
+          <a href="https://wa.me/699245936"
+             class="rounded-full border border-white/20 px-7 py-3.5 text-[10px] font-bold tracking-[.18em] text-white uppercase transition hover:bg-white hover:text-ink">
+            <span data-i18n="whatsapp">Whatsapp</span>
+          </a>
+        </div>
+
+        <div class="mt-12 flex justify-center gap-7 text-[10px] font-bold tracking-[.15em] text-neutral-400 uppercase">
+          <a href="https://www.instagram.com/jordand0esart/" class="transition hover:text-accent">Instagram</a>
+          <a href="https://bsky.app/profile/jordandoesart.bsky.social" class="transition hover:text-accent">Bluesky</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================
+       FOOTER
+  ========================== -->
+  <footer class="border-t border-white/10 bg-ink px-6 py-6 text-center text-[9px] tracking-[.18em] text-neutral-500 uppercase">
+    © 2026 JORDAN MESSINGA · <span data-i18n="footerRole">Character Designer & Illustrator</span>
+  </footer>
+
+
+
+  <!-- =========================
+       PROJECT DETAIL MODAL
+       Clicking any project opens this full project page overlay.
+       Replace the sample media URLs in PROJECT_DATA below with your files.
+  ========================== -->
+  <div id="projectModal"
+       class="project-modal fixed inset-0 z-[100] hidden items-start justify-center overflow-y-auto bg-ink/70 p-4 backdrop-blur-sm sm:p-8"
+       role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="relative my-4 w-full max-w-6xl overflow-hidden bg-paper shadow-2xl sm:my-8">
+      <button id="closeProjectModal"
+              data-i18n-aria="projectClose"
+              type="button"
+              class="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper/90 text-xl transition hover:bg-accent hover:text-white"
+              aria-label="Close project">
+        ×
+      </button>
+
+      <div class="project-image aspect-[16/8] overflow-hidden bg-[#eeeae3]">
+        <img id="projectModalHero" src="" alt="" class="h-full w-full object-cover" />
+      </div>
+
+      <div class="grid gap-10 px-6 py-10 sm:px-10 lg:grid-cols-[1fr_280px] lg:px-14 lg:py-14">
+        <main>
+          <p id="projectModalCategory" class="text-[10px] font-bold tracking-[.25em] text-accent uppercase"></p>
+          <h2 id="projectModalTitle" class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"></h2>
+          <p id="projectModalIntro" class="mt-5 max-w-3xl text-sm leading-7 text-neutral-600"></p>
+
+          <div id="projectModalGallery" class="mt-10 grid gap-5 sm:grid-cols-2"></div>
+        </main>
+
+        <aside class="border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          <p id="projectDetailsLabel" data-i18n="projectDetails" class="text-[10px] font-bold tracking-[.25em] text-accent uppercase">Project Details</p>
+          <dl id="projectModalDetails" class="mt-5 divide-y divide-line border-y border-line text-xs"></dl>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  const translations = {
+    fr: {
+      pageTitle: "JORDAN MESSINGA — Character Designer & Illustrateur",
+      navSubtitle: "Character Design · Splash Art",
+      navPortfolio: "Portfolio",
+      navProjects: "Projets",
+      navAbout: "À propos",
+      navContact: "Contact",
+      whatsapp: "WhatsApp",
+      selectedWork: "Sélection",
+      heroTitle: "Character design, splash art & narration visuelle.",
+      navPortfolio: "Portfolio",
+      featuredCategory: "Splash Art · Développement visuel",
+      project01Category: "SPLASH ART",
+      project02Category: "CHARACTER DESIGN",
+      project03Category: "ÉTUDE DE STYLE",
+      project04Category: "SPLASH ART / DÉVELOPPEMENT VISUEL",
+      curatedWork: "Une sélection de personnages, d'univers et de travaux de développement visuel.",
+      viewProject: "Voir le projet →",
+      hello: "Bonjour, je suis JORDAN MESSINGA",
+      heroStatement: "Je crée des personnages et des visuels qui racontent une histoire.",
+      heroBio: "J’aime créer des personnages dans des poses dynamiques, inspirés de l’univers de League of Legends, avec une attention particulière portée à l’énergie, à la silhouette et à l’expression. J’aime donner du mouvement et de la personnalité à mes designs tout en travaillant la composition et la narration visuelle. Je souhaite principalement développer des projets de Character Design, Splash Art et Visual Development dans des univers fantastiques et vidéoludiques.",
+      portfolioLabel: "Portfolio",
+      selectedProjects: "Projets sélectionnés",
+      projectCount: "[05] Projets",
+      processLabel: "Processus",
+      processTitle: "De l'idée<br />à l'image finale.",
+      processIntro: "Mon processus de splash art repose sur une approche directe et structurée. Je commence par concevoir le personnage et composer la scène via des vignettes dynamiques. Une fois le croquis validé, je pose directement mes couleurs de base, puis j'ajuste l'équilibre des valeurs globales avant de passer à l'ombrage et à l'éclairage. Enfin, je finalise le tout par une phase de rendu poussé sous Clip Studio Paint pour affiner les textures, les effets lumineux et le niveau de finition.",
+      concept: "Concept",
+      exploration: "Exploration",
+      design: "Design",
+      finalArt: "Illustration finale",
+      conceptDesc: "Définition de l'idée principale, du rôle du personnage et de l'histoire racontée par l'image pour poser les bases de la composition.",
+      explorationDesc: "Recherche visuelle et création de vignettes dynamiques pour tester différentes poses, cadrages et angles de vue.",
+      designStep: "DESIGN",
+      designDesc: "Mise au propre du croquis, pose des couleurs de base et ajustement précis des valeurs globales pour verrouiller la lisibilité.",
+      finalArtDesc: "Travail poussé de l'ombrage, de l'éclairage et du rendu détaillé pour finaliser les textures et les effets visuels.",
+      aboutBio: "Je suis un artiste numérique et créateur visuel passionné par le character design, le splash art et la narration visuelle. Mon parcours combine une formation technique en ingénierie logicielle et une pratique approfondie de l'illustration sur Clip Studio Paint, ce qui m'apporte une double culture de rigueur, de structure et de créativité.<br /><br />Ma spécialité réside dans la conception de personnages stylisés et d'illustrations d'impact. Mes influences visuelles sont principalement les visuels de League of Legends, les films d'animation et les bandes dessinées. Je m'efforce de créer des personnages qui racontent une histoire, avec des poses dynamiques, des silhouettes reconnaissables et une forte expressivité.<br /><br />Je cherche à rejoindre une équipe créative et ambitieuse : studio d'animation ou maison d'édition, équipe de développement de jeux vidéo ou collectif indépendant, où la collaboration, l'apprentissage continu et l'exigence artistique permettent d'élever des univers visuels forts et mémorables.",
+      project01CardDesc: "Personnage original inspiré de la culture camerounaise.",
+      project02CardDesc: "Purple : Un dialogue avec l'absence",
+      project03CardDesc: "Étude du style visuel de SamDoesArt.",
+      project04CardDesc: "Établir les valeurs avant d'appliquer la couleur.",
+      footerRole: "Character Designer & Illustrateur",
+      aboutLabel: "À propos",
+      whatIDo: "Ce que je fais",
+      toolsLabel: "Outils",
+      software: "Logiciels",
+      available: "Disponible pour de nouvelles opportunités",
+      letsMake: "Créons quelque chose<br /><span class=\"text-accent\">qui mérite d'être mémorable.</span>",
+      contactIntro: "Contactez-moi pour discuter de votre prochain projet.",
+      downloadResume: "Télécharger le CV",
+      footerRole: "Character Designer & Illustrateur",
+      projectDetails: "Détails du projet",
+      projectRole: "Rôle",
+      projectYear: "Année",
+      projectTools: "Outils",
+      projectDeliverables: "Livrables",
+      projectFocus: "Focus",
+      projectClose: "Fermer le projet"
+    },
+    en: {
+      pageTitle: "JORDAN MESSINGA — Character Designer & Visual Development Artist",
+      navSubtitle: "Character Design · Splash Art",
+      navPortfolio: "Portfolio",
+      navProjects: "Projects",
+      navAbout: "About",
+      navContact: "Contact",
+      whatsapp: "WhatsApp",
+      selectedWork: "Selected Work",
+      heroTitle: "Character design, splash art & visual storytelling.",
+      navPortfolio: "Portfolio",
+      featuredCategory: "Splash Art · Visual Development",
+      project01Category: "SPLASH ART",
+      project02Category: "CHARACTER DESIGN",
+      project03Category: "STYLE STUDY",
+      project04Category: "SPLASH ART / DÉVELOPPEMENT VISUEL",
+      curatedWork: "A curated selection of characters, worlds and visual development work.",
+      viewProject: "View Project →",
+      hello: "Hello, I'm JORDAN MESSINGA",
+      heroStatement: "I design characters that tell a story.",
+      heroBio: "I love creating dynamic characters inspired by the world of League of Legends, with a strong focus on expressive poses, silhouettes, and visual storytelling. I enjoy bringing energy and personality into my designs while exploring the balance between character, movement, and composition. I’m particularly interested in character design, splash art, and visual development for games and fantasy worlds.",
+      portfolioLabel: "Portfolio",
+      selectedProjects: "Selected Projects",
+      projectCount: "[05] Projects",
+      processLabel: "Process",
+      processTitle: "From idea<br />to final image.",
+      processIntro: "My splash art process follows a direct and structured approach. I start by designing the character and composing the scene through dynamic thumbnails. Once the sketch is approved, I lay down the base colors, then adjust the overall value balance before moving into shading and lighting. Finally, I complete the piece with a detailed rendering phase in Clip Studio Paint to refine textures, lighting effects and the overall level of finish.",
+      concept: "Concept",
+      exploration: "Exploration",
+      design: "Design",
+      finalArt: "Final Art",
+      conceptDesc: "Defining the core idea, the character's role and the story told by the image to establish the foundations of the composition.",
+      explorationDesc: "Visual research and dynamic thumbnails to test different poses, framings and camera angles.",
+      designStep: "DESIGN",
+      designDesc: "Cleaning up the sketch, laying down base colors and precisely adjusting the overall values to lock in readability.",
+      finalArtDesc: "Detailed work on shading, lighting and rendering to finalize textures and visual effects.",
+      aboutBio: "I am a digital artist and visual creator passionate about character design, splash art and visual storytelling. My background combines technical training in software engineering with extensive illustration practice in Clip Studio Paint, giving me a dual culture of rigor, structure and creativity.<br /><br />My specialty lies in designing stylized characters and impactful illustrations. My visual influences mainly include League of Legends visuals, animated films and comics. I strive to create characters that tell a story through dynamic poses, recognizable silhouettes and strong expressiveness.<br /><br />I am looking to join a creative and ambitious team — an animation studio or publishing house, a game development team, or an independent collective — where collaboration, continuous learning and artistic standards can help build strong, memorable visual worlds.",
+      project01CardDesc: "Original character inspired by Cameroonian culture.",
+      project02CardDesc: "Purple : A Dialogue with Absence",
+      project03CardDesc: "Visual style study of SamDoesArt.",
+      project04CardDesc: "Establishing values before applying color.",
+      footerRole: "Character Designer & Illustrator",
+      aboutLabel: "About Me",
+      whatIDo: "What I do",
+      toolsLabel: "Tools",
+      software: "Software",
+      available: "Available for opportunities",
+      letsMake: "Let's make something<br /><span class=\"text-accent\">worth remembering.</span>",
+      contactIntro: "Get in touch to discuss your next project.",
+      downloadResume: "Download Resume",
+      footerRole: "Character Designer & Illustrator",
+      projectDetails: "Project Details",
+      projectRole: "Role",
+      projectYear: "Year",
+      projectTools: "Tools",
+      projectDeliverables: "Deliverables",
+      projectFocus: "Focus",
+      projectClose: "Close project"
+    }
+  };
+
+  window.portfolioTranslations = translations;
+
+  function setLanguage(lang) {
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[lang][key] !== undefined) {
+        el.innerHTML = translations[lang][key];
+      }
+    });
+
+    document.title = translations[lang].pageTitle;
+
+    const button = document.getElementById("languageToggle");
+    if (button) {
+      // Shows the language you can switch TO.
+      button.textContent = lang === "fr" ? "EN" : "FR";
+      button.setAttribute(
+        "aria-label",
+        lang === "fr" ? "Switch to English" : "Passer au français"
+      );
+    }
+
+    localStorage.setItem("portfolioLanguage", lang);
+    if (window.currentProject && typeof renderProjectModalLanguage === "function") {
+      renderProjectModalLanguage();
+    }
+  }
+
+  const savedLanguage = localStorage.getItem("portfolioLanguage");
+  const browserLanguage = navigator.language?.toLowerCase().startsWith("fr") ? "fr" : "en";
+  setLanguage(savedLanguage || browserLanguage);
+
+  document.getElementById("languageToggle")?.addEventListener("click", () => {
+    const current = document.documentElement.lang || "en";
+    setLanguage(current === "fr" ? "en" : "fr");
+  });
+  const PROJECT_DATA = {
+    featured: {
+      category: { fr: "Projet principal", en: "Featured Project" },
+      title: "Nyrian",
+      intro: {
+        fr: "Ceci était mon tout premier splash art. C'était une étude du personnage Nyrian de l'illustrateur Dao Le. J'ai exploré le design du personnage, la composition et la lumière pour créer une illustration finale qui raconte une histoire.",
+        en: "This was my very first splash art. It was a study of Nyrian, a character created by illustrator Dao Le. I explored the character design, composition and lighting to create a final illustration that tells a story."
+      },
+      hero: "Nyrian Final 2.png",
+      details: {
+        fr: [["Rôle", "Splash Art / Illustration"], ["Année", "2026"], ["Outils", "Clip Studio Paint"], ["Livrables", "étude de personnage / Splash art / Développement visuel"]],
+        en: [["Role", "Splash Art / Illustration"], ["Year", "2026"], ["Tools", "Clip Studio Paint"], ["Deliverables", "Character study / Splash art / Visual development"]]
+      },
+      gallery: [
+        { type: "image", src: "Nyrian1.jpeg", caption: { fr: "Exploration initiale", en: "Initial exploration" } },
+        { type: "image", src: "Nyrian2.jpeg", caption: { fr: "Premières couleurs", en: "Shape and costume exploration" } },
+        { type: "image", src: "Nyrian3.jpg", caption: { fr: "Développement du design final", en: "Final design development" } },
+        { type: "video", src: "Nyrian final 1.mp4", caption: { fr: "Vidéo de processus", en: "Process video" } }
+      ]
+    },
+    project01: {
+      category: { fr: "Character Design", en: "Character Design" },
+      title: "Ekale",
+      intro: {
+        fr: "Ce projet de Character Design consistait à créer un personnage original pour un univers fantastique inspiré de la culture camerounaise. Je me suis inspiré de  mes soeurs et elle porte d'ailleurs le nom de l'une d'entre elles. J'ai exploré différentes silhouettes, costumes et expressions pour donner vie à Ekale et raconter son histoire à travers son apparence.",
+        en: "This Character Design project involved creating an original character for a fantasy world inspired by Cameroonian culture. I drew inspiration from my sisters, and the character is named after one of them. I explored different silhouettes, costumes and expressions to bring Ekale to life and tell her story through her appearance."
+      },
+      hero: "ekale bg.jpg",
+      details: {
+        fr: [["Rôle", "Character Designer"], ["Année", "2026"], ["Outils", "Clip Studio Paint"], ["Focus", "Silhouette / Costume / Expressions"]],
+        en: [["Role", "Character Designer"], ["Year", "2026"], ["Tools", "Clip Studio Paint"], ["Focus", "Silhouette / Costume / Expression"]]
+      },
+      gallery: [
+        { type: "image", src: "Ekale60.jpg", caption: { fr: "rendu final", en: "Final render" } },
+        { type: "image", src: "Ekale flat.jpg", caption: { fr: "Couleurs de base", en: "Base colors" } },
+        { type: "image", src: "Ekale bg.jpg", caption: { fr: "exploration des arrière-plans", en: "Background exploration" } }
+      ]
+    },
+    project02: {
+      category: { fr: "Character Design", en: "Character Design" },
+      title: "Purple",
+      intro: {
+        fr: "Purple: A Dialogue with Absence est un projet personnel, inspiré du jeu GRIS qui explore le thème de l'absence et l'impact émotionnel qu'elle a sur les individus. Le design du personnage et la narration visuelle visent à transmettre un sentiment de nostalgie et d'introspection à travers la couleur, invitant les spectateurs à réfléchir à leurs propres expériences avec l'absence.",
+        en: "Purple: A Dialogue with Absence is a personal project, inspired by the game GRIS, which explores the theme of absence and the emotional impact it has on individuals. The character design and visual storytelling aim to convey a sense of longing and introspection through color, inviting viewers to reflect on their own experiences with absence."
+      },
+      hero: "Purple.png",
+      details: {
+        fr: [["Rôle", "Character Designer"], ["Année", "2025"], ["Outils", "Clip Studio Paint"], ["Focus", "Silhouette / Costume / Expressions"]],
+        en: [["Role", "Character Designer"], ["Year", "2025"], ["Tools", "Clip Studio Paint"], ["Focus", "Silhouette / Costume / Expression"]]
+      },
+      gallery: [
+        { type: "image", src: "Purple2.jpeg", caption: { fr: "vue de coté du premier concept", en: "Side view of the first concept" } },
+        { type: "image", src: "Purple1.jpeg", caption: { fr: "Premier visuel", en: "First visual" } },
+        { type: "video", src: "cover.mp4", caption: { fr: "Vidéo de processus d'un cover du dernier concept", en: "Process video of the final concept cover" } }
+      ]
+    },
+    project03: {
+      category: { fr: "Étude de style", en: "Style Study" },
+      title: "Drivinggggg",
+      intro: {
+        fr: "C'était une étude du style visuel de SamDoesArt. J'ai exploré sa manière de produire un bon rendu avec peu de détails et de textures.",
+        en: "This was a study of SamDoesArt's visual style. I explored his way of producing a good render with few details and textures."
+      },
+      hero: "drivingggg.png",
+      details: {
+        fr: [["Rôle", "étude"], ["Année", "2026"], ["Outils", "Clip Studio Paint"], ["Focus", "rendu"]],
+        en: [["Role", "Study"], ["Year", "2026"], ["Tools", "Clip Studio Paint"], ["Focus", "low rendering"]]
+      },
+      gallery: [
+       { type: "video", src: "drivingggg.mp4", caption: { fr: "Vidéo de processus", en: "Process video" } }
+      ]
+    },
+    project04: {
+      category: { fr: "Splash Art / Développement visuel", en: "Splash Art / Visual Development" },
+      title: "Karina",
+      intro: {
+        fr: "Karina est un personnage de Mobile Legends dont j'apprécie beaucoup le chara design. Ici, j'essaie une nouvelle méthode de dessin, en établissant d'abord les valeurs avant d'appliquer la couleur.",
+        en: "Karina is a character from Mobile Legends whose character design I really like. Here I try a new drawing method, first establishing the values before applying color."
+      },
+      hero: "Karina 2.jpg",
+      details: {
+        fr: [["Rôle", "Character / Splash Art"], ["Année", "2026"], ["Outils", "Clip Studio Paint"], ["Focus", "Personnage / Environnement / Narration"]],
+        en: [["Role", "Character / Splash Art"], ["Year", "2026"], ["Tools", "Clip Studio Paint"], ["Focus", "Character / Environment / Story"]]
+      },
+      gallery: [
+        { type: "image", src: "Karina line art.jpg", caption: { fr: "Line art", en: "Line art" } },
+        { type: "image", src: "Karina bw.jpg", caption: { fr: "valeurs", en: "values" } },
+      ]
+    }
+  };
+
+  const projectModal = document.getElementById("projectModal");
+  const projectModalHero = document.getElementById("projectModalHero");
+  const projectModalCategory = document.getElementById("projectModalCategory");
+  const projectModalTitle = document.getElementById("projectModalTitle");
+  const projectModalIntro = document.getElementById("projectModalIntro");
+  const projectModalGallery = document.getElementById("projectModalGallery");
+  const projectModalDetails = document.getElementById("projectModalDetails");
+
+  function currentLanguage() {
+    return document.documentElement.lang === "fr" ? "fr" : "en";
+  }
+
+  function localized(value) {
+    return typeof value === "object" && value !== null && value.fr !== undefined
+      ? value[currentLanguage()]
+      : value;
+  }
+
+  function renderProjectModalLanguage() {
+    const lang = currentLanguage();
+    const project = window.currentProject;
+    if (!project) return;
+
+    projectModalCategory.textContent = localized(project.category);
+    projectModalIntro.textContent = localized(project.intro);
+
+    const translations = window.portfolioTranslations?.[lang];
+    if (translations) {
+      document.getElementById("projectDetailsLabel").textContent = translations.projectDetails;
+      document.getElementById("closeProjectModal").setAttribute("aria-label", translations.projectClose);
+    }
+
+    projectModalDetails.innerHTML = project.details[lang].map(([label, value]) => `
+      <div class="flex gap-4 py-4">
+        <dt class="w-24 shrink-0 font-bold uppercase tracking-[.12em] text-neutral-400">${label}</dt>
+        <dd class="text-neutral-700">${value}</dd>
+      </div>
+    `).join("");
+
+    projectModalGallery.querySelectorAll("figcaption").forEach((caption, index) => {
+      caption.textContent = localized(project.gallery[index].caption);
+    });
+  }
+
+  function openProject(projectId) {
+    const project = PROJECT_DATA[projectId];
+    if (!project) return;
+
+    window.currentProject = project;
+    projectModalTitle.textContent = project.title;
+    projectModalHero.src = project.hero;
+    projectModalHero.alt = project.title;
+
+    projectModalGallery.innerHTML = project.gallery.map(item => {
+      const caption = localized(item.caption);
+      if (item.type === "video") {
+        return `
+          <figure class="overflow-hidden border border-line bg-white sm:col-span-2">
+            <video class="aspect-video w-full bg-black object-cover" controls preload="metadata">
+              <source src="${item.src}" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+            <figcaption class="px-4 py-3 text-[10px] font-bold tracking-[.15em] text-neutral-400 uppercase">${caption}</figcaption>
+          </figure>
+        `;
+      }
+      return `
+        <figure class="overflow-hidden border border-line bg-white">
+          <img src="${item.src}" alt="${caption}" class="w-full object-cover" loading="lazy">
+          <figcaption class="px-4 py-3 text-[10px] font-bold tracking-[.15em] text-neutral-400 uppercase">${caption}</figcaption>
+        </figure>
+      `;
+    }).join("");
+
+    renderProjectModalLanguage();
+    projectModal.classList.add("is-open");
+    projectModal.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    projectModal.scrollTop = 0;
+  }
+
+  function closeProject() {
+    projectModal.classList.remove("is-open");
+    projectModal.classList.add("hidden");
+    document.body.classList.remove("modal-open");
+    window.currentProject = null;
+  }
+
+
+  document.querySelectorAll("[data-project]").forEach(card => {
+    card.addEventListener("click", () => openProject(card.dataset.project));
+  });
+
+  document.getElementById("closeProjectModal")?.addEventListener("click", closeProject);
+
+  projectModal?.addEventListener("click", event => {
+    if (event.target === projectModal) closeProject();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && projectModal?.classList.contains("is-open")) {
+      closeProject();
+    }
+  });
+
+</script>
+
+</body>
+</html>
